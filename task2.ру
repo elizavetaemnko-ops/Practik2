@@ -1,0 +1,16 @@
+# Расчёт Индекса Массы Тела (ИМТ)
+
+MIN_HEIGHT_M = 0.5     # минимальный реалистичный рост в метрах
+MAX_HEIGHT_M = 2.5     # максимальный реалистичный рост в метрах
+MIN_WEIGHT_KG = 2.0
+MAX_WEIGHT_KG = 500.0
+
+weight_kg, height_m = map(float, input("Введите вес (кг) и рост (м) через пробел: ").split())
+
+if not MIN_HEIGHT_M <= height_m <= MAX_HEIGHT_M:
+    print(f"Ошибка: рост должен быть от {MIN_HEIGHT_M} до {MAX_HEIGHT_M} м")
+elif not MIN_WEIGHT_KG <= weight_kg <= MAX_WEIGHT_KG:
+    print(f"Ошибка: вес должен быть от {MIN_WEIGHT_KG} до {MAX_WEIGHT_KG} кг")
+else:
+    body_mass_index = weight_kg / (height_m * height_m)
+    print(f"Ваш ИМТ: {body_mass_index:.1f}")
