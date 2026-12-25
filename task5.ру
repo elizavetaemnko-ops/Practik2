@@ -1,0 +1,32 @@
+# Калькулятор поездки на такси
+
+PRICE_PER_LITER = 49.5      # цена бензина, руб. за литр
+LITERS_PER_100_KM = 8.0     # расход топлива, литров на 100 км
+
+
+def calculate_fuel_cost(distance_km, fuel_consumption):
+    """Рассчитывает объём бензина и стоимость поездки на такси.
+
+    Args:
+        distance_km (float): расстояние поездки в километрах.
+        fuel_consumption (float): расход топлива, литров на 100 км.
+
+    Returns:
+        tuple: (литры бензина, стоимость поездки в рублях).
+    """
+    liters_needed = distance_km * fuel_consumption / LITERS_PER_100_KM
+    total_cost = liters_needed * PRICE_PER_LITER
+    return liters_needed, total_cost
+
+
+distance_km, fuel_consumption = map(
+    float,
+    input("Введите расстояние (км) и расход (л/100 км) через пробел: ").split()
+)
+
+if distance_km < 0 or fuel_consumption <= 0:
+    print("Ошибка: расстояние должно быть неотрицательным, расход — положительным")
+else:
+    liters_needed, total_cost = calculate_fuel_cost(distance_km, fuel_consumption)
+    print(f"Для поездки в {distance_km:.1f} км потребуется {liters_needed:.2f} л бензина")
+    print(f"Стоимость поездки: {total_cost:.2f} руб.")
