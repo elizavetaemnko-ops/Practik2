@@ -1,0 +1,20 @@
+# Конвертация долларов в рубли по фиксированному курсу
+
+USD_TO_RUB = 95.50     # курс доллара к рублю
+
+
+def convert_usd_to_rub(amount_usd):
+    """Переводит сумму из долларов в рубли по текущему курсу.
+
+    Args:
+        amount_usd (float): сумма в долларах.
+
+    Returns:
+        float: сумма в рублях.
+    """
+    return amount_usd * USD_TO_RUB
+
+
+amount_usd = float(input("Введите сумму в долларах: "))
+amount_rub = convert_usd_to_rub(amount_usd)
+print(f"{amount_usd:.2f} $ = {amount_rub:.2f} руб.")
